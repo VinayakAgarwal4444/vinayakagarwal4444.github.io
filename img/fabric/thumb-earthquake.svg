@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 633" width="1125" height="633" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Illustration of the earthquake pipeline: USGS API to bronze, silver and gold lakehouse layers, then a Power BI world map, run daily by a Data Factory pipeline</title>
+  <rect width="1125" height="633" fill="#fafaf9"/>
+  <text x="70" y="104" font-size="50" font-weight="700" fill="#1c1917">Earthquake Data Pipeline</text>
+  <text x="70" y="152" font-size="26" fill="#57534e">Microsoft Fabric &#183; medallion lakehouse &#183; runs daily</text>
+
+  <!-- Data Factory band -->
+  <rect x="70" y="200" width="985" height="46" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="562" y="230" font-size="20" text-anchor="middle" fill="#4338ca" font-weight="600">Data Factory pipeline &#183; yesterday's UTC window &#183; stops on failure</text>
+
+  <!-- Stages -->
+  <g font-size="24" text-anchor="middle">
+    <rect x="70" y="290" width="165" height="110" rx="14" fill="#fff" stroke="#d6d3d1" stroke-width="2"/>
+    <text x="152" y="338" font-weight="700" fill="#1c1917">USGS API</text>
+    <text x="152" y="372" font-size="18" fill="#78716c">GeoJSON</text>
+
+    <rect x="275" y="290" width="165" height="110" rx="14" fill="#fff" stroke="#b45309" stroke-width="2"/>
+    <text x="357" y="338" font-weight="700" fill="#1c1917">Bronze</text>
+    <text x="357" y="372" font-size="18" fill="#78716c">raw JSON</text>
+
+    <rect x="480" y="290" width="165" height="110" rx="14" fill="#fff" stroke="#78716c" stroke-width="2"/>
+    <text x="562" y="338" font-weight="700" fill="#1c1917">Silver</text>
+    <text x="562" y="372" font-size="18" fill="#78716c">flat Delta table</text>
+
+    <rect x="685" y="290" width="165" height="110" rx="14" fill="#fff" stroke="#ca8a04" stroke-width="3"/>
+    <text x="767" y="338" font-weight="700" fill="#1c1917">Gold</text>
+    <text x="767" y="372" font-size="18" fill="#78716c">country, class</text>
+
+    <rect x="890" y="290" width="165" height="110" rx="14" fill="#4f46e5"/>
+    <text x="972" y="338" font-weight="700" fill="#fff">Power BI</text>
+    <text x="972" y="372" font-size="18" fill="#e0e7ff">world map</text>
+  </g>
+  <g stroke="#4f46e5" stroke-width="3" fill="#4f46e5">
+    <line x1="238" y1="345" x2="264" y2="345"/><path d="M272 345l-10-6v12z"/>
+    <line x1="443" y1="345" x2="469" y2="345"/><path d="M477 345l-10-6v12z"/>
+    <line x1="648" y1="345" x2="674" y2="345"/><path d="M682 345l-10-6v12z"/>
+    <line x1="853" y1="345" x2="879" y2="345"/><path d="M887 345l-10-6v12z"/>
+  </g>
+
+  <!-- Notebook labels -->
+  <g font-size="17" fill="#57534e" text-anchor="middle">
+    <text x="357" y="436">notebook 1</text>
+    <text x="562" y="436">notebook 2</text>
+    <text x="767" y="436">notebook 3</text>
+  </g>
+
+  <!-- Stats -->
+  <g font-size="22" fill="#1c1917">
+    <rect x="70" y="490" width="300" height="86" rx="12" fill="#fff" stroke="#e7e5e4"/>
+    <text x="96" y="530" font-size="32" font-weight="700">3</text>
+    <text x="96" y="558" font-size="18" fill="#78716c">PySpark notebooks</text>
+    <rect x="412" y="490" width="300" height="86" rx="12" fill="#fff" stroke="#e7e5e4"/>
+    <text x="438" y="530" font-size="32" font-weight="700">3</text>
+    <text x="438" y="558" font-size="18" fill="#78716c">lakehouse layers</text>
+    <rect x="755" y="490" width="300" height="86" rx="12" fill="#fff" stroke="#e7e5e4"/>
+    <text x="781" y="530" font-size="32" font-weight="700">Daily</text>
+    <text x="781" y="558" font-size="18" fill="#78716c">scheduled run</text>
+  </g>
+</svg>
