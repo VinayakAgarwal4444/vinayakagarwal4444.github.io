@@ -14,7 +14,7 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Vinayak Agarwal</title>
-    <link rel="stylesheet" href="style.css?v=20261101" />
+    <link rel="stylesheet" href="style.css?v=20261211" />
     <script src="theme-init.js?v=20261101"></script>
   </head>
 
@@ -24,7 +24,6 @@
       <nav aria-label="Primary">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a class="nav-optional" href="hobby.html">Hobbies</a>
         <a href="#skills">Skills</a>
         <a href="#connect">Connect</a>
         <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
@@ -59,7 +58,7 @@
               I studied Electronics and Instrumentation alongside a Master's in Economics at
               BITS Pilani, which left me equally at home with circuits, statistics and
               business problems. Internships at Blue Yonder and UBS pulled me towards data:
-              designing databases for supply-chain analytics, then automating financial
+              supporting supply-chain software on Oracle databases, then automating financial
               data work and building stress-testing models.
             </p>
             <p>
@@ -69,14 +68,15 @@
               brought it back as a live, self-hosted app.
             </p>
             <p>
-              Today I work on NBN support at Telstra, where diagnosing faults across complex
-              network setups keeps my root-cause instincts sharp. I'm looking for roles in
-              data, AI and software where I can build things end to end.
+              At Telstra I worked on NBN support, where diagnosing faults across complex
+              network setups sharpened my root-cause instincts. Now I'm a Data Analyst Intern
+              at Frezio, working on product analytics and AI automation, and I'm looking for
+              roles in data, AI and software where I can build things end to end.
             </p>
           </div>
           <dl class="facts">
             <div><dt>Based in</dt><dd>Melbourne, Australia</dd></div>
-            <div><dt>Now</dt><dd>NBN Front-of-House Associate, Telstra</dd></div>
+            <div><dt>Now</dt><dd>Data Analyst Intern, Frezio</dd></div>
             <div><dt>Studied</dt><dd>MS Artificial Intelligence, Monash (Distinction)</dd></div>
             <div><dt>Looking for</dt><dd>Data, AI and software roles</dd></div>
           </dl>
@@ -85,7 +85,22 @@
         <h3 class="sub-heading">Experience</h3>
         <ol class="timeline">
           <li>
-            <div class="when">Oct 2025 &ndash; present</div>
+            <div class="when">Sep 2026 &ndash; present</div>
+            <div>
+              <h4>Data Analyst Intern · Frezio</h4>
+              <p class="where">Sydney, Australia (remote)</p>
+              <p class="role-desc">SaaS career-tech platform whose AI Job Matcher tailors resumes and scores job fit. Worked in product analytics and AI automation.</p>
+              <ul>
+                <li>Built AI-enabled features and analysed product data to improve onboarding, Job Matcher reliability and product decisions with product stakeholders.</li>
+                <li>Built a Python AI agent that translates plain-English questions into SQL, runs them on GA4 data in BigQuery and returns natural-language answers.</li>
+                <li>Implemented guardrails limiting the agent to read-only queries and in-scope topics, applying responsible AI practices to a working product.</li>
+                <li>Built an end-to-end pipeline with Google Apps Script, Make.com and an LLM API that extracts, scores and visualises resume-to-job matches with no manual steps.</li>
+                <li>Designed and tested Job Matcher prompts, keeping match scores within a few percentage points across repeated runs.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="when">Oct 2025 &ndash; Sep 2026</div>
             <div>
               <h4>NBN Front-of-House Associate · Telstra</h4>
               <p class="where">Melbourne, Australia</p>
@@ -112,9 +127,11 @@
             <div>
               <h4>Software Intern · Blue Yonder</h4>
               <p class="where">Bangalore, India</p>
+              <p class="role-desc">Supply chain software company owned by Panasonic, serving retailers and manufacturers.</p>
               <ul>
-                <li>Led the design of 3NF logical models, removing redundancy across 50,000+ unique records.</li>
-                <li>Optimised SQL databases on Oracle Cloud, cutting query latency by 40% for supply-chain BI applications.</li>
+                <li>Investigated client issues in the Demand and Fulfillment workbenches by reproducing them in virtual environments and applying fixes.</li>
+                <li>Queried and managed Oracle Cloud databases using SQL and Toad.</li>
+                <li>Delivered presentations on the Demand and Fulfillment workbenches.</li>
               </ul>
             </div>
           </li>
@@ -143,7 +160,7 @@
       <section id="projects" class="section projects">
         <p class="kicker">Selected work</p>
         <h2>Projects</h2>
-        <p class="lead">Three builds I'm proud of, from live data pipelines and AI to business dashboards.</p>
+        <p class="lead">Five builds I'm proud of, from live apps and AI agents to data pipelines and business dashboards.</p>
 
         <article class="showcase" data-spotlight>
           <a class="frame" href="connect-able.html" aria-label="Connect-Able case study" data-tilt>
@@ -181,6 +198,41 @@
         </article>
 
         <article class="showcase reverse" data-spotlight>
+          <a class="frame" href="market-briefing.html" aria-label="Market Briefing case study" data-tilt>
+            <span class="frame-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">Streamlit &middot; Market Briefing</span>
+            </span>
+            <img class="shot-main" src="img/market-briefing/thumb-briefing.webp" alt="Market Briefing home page with live prices and a cited news briefing" width="1125" height="633" loading="lazy" />
+            <img class="shot-float" src="img/market-briefing/thumb-ask.webp" alt="" width="1125" height="633" loading="lazy" />
+          </a>
+          <div class="showcase-body">
+            <div class="badges">
+              <span class="badge live"><span class="pulse" aria-hidden="true"></span>Live</span>
+              <span class="badge">AI &middot; Retrieval</span>
+              <span class="badge">Hobby project</span>
+            </div>
+            <p class="index" aria-hidden="true">02</p>
+            <h3>Market Briefing</h3>
+            <p class="summary">
+              A chat assistant for the last 48 hours of financial news. Every claim links to
+              its article, prices come from live data, and it says so when nothing was reported.
+              Tested on 40 questions and two models, which changed how it searches.
+            </p>
+            <ul class="metrics">
+              <li><b>28/28</b><span>answered with the news</span></li>
+              <li><b>8/28</b><span>without it</span></li>
+              <li><b>11</b><span>news feeds</span></li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>LangChain</li><li>RAG</li><li>Groq</li><li>Streamlit</li></ul>
+            <div class="showcase-cta">
+              <a class="btn primary" href="market-briefing.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn ghost" href="https://ta2cjxqtjcczdu4iiihidv.streamlit.app/" target="_blank" rel="noopener">Open live app <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase" data-spotlight>
           <a class="frame" href="sales-dashboard.html" aria-label="Sales Dashboard case study" data-tilt>
             <span class="frame-bar" aria-hidden="true">
               <span class="dots"><i></i><i></i><i></i></span>
@@ -194,7 +246,7 @@
               <span class="badge">Business intelligence</span>
               <span class="badge">Data modelling</span>
             </div>
-            <p class="index" aria-hidden="true">02</p>
+            <p class="index" aria-hidden="true">03</p>
             <h3>Retail Sales Dashboard</h3>
             <p class="summary">
               A six-page Power BI report on fifteen months of retail sales: executive KPIs,
@@ -214,7 +266,7 @@
           </div>
         </article>
 
-        <article class="showcase" data-spotlight>
+        <article class="showcase reverse" data-spotlight>
           <a class="frame" href="data-jobs.html" aria-label="Data Jobs Analysis case study" data-tilt>
             <span class="frame-bar" aria-hidden="true">
               <span class="dots"><i></i><i></i><i></i></span>
@@ -228,7 +280,7 @@
               <span class="badge">Market analysis</span>
               <span class="badge">Interactive report</span>
             </div>
-            <p class="index" aria-hidden="true">03</p>
+            <p class="index" aria-hidden="true">04</p>
             <h3>Data Jobs Analysis</h3>
             <p class="summary">
               A Power BI report on 478,895 data job postings from 2024: which roles pay best,
@@ -248,7 +300,39 @@
           </div>
         </article>
 
-        <div class="actions"><a class="btn" href="hobby.html">See my hobby projects <span aria-hidden="true">&rarr;</span></a></div>
+        <article class="showcase" data-spotlight>
+          <a class="frame" href="fabric.html" aria-label="Microsoft Fabric Pipelines case study" data-tilt>
+            <span class="frame-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">Microsoft Fabric &middot; Two pipelines</span>
+            </span>
+            <img class="shot-main" src="img/fabric/thumb-earthquake.svg" alt="Illustration of the earthquake pipeline: USGS API to bronze, silver and gold lakehouse layers, then a Power BI map" width="1125" height="633" loading="lazy" />
+            <img class="shot-float" src="img/fabric/thumb-warehouse.svg" alt="" width="1125" height="633" loading="lazy" />
+          </a>
+          <div class="showcase-body">
+            <div class="badges">
+              <span class="badge">Data engineering</span>
+              <span class="badge">Lakehouse &middot; Warehouse</span>
+            </div>
+            <p class="index" aria-hidden="true">05</p>
+            <h3>Microsoft Fabric Pipelines</h3>
+            <p class="summary">
+              Two pipelines from source to report: a daily earthquake feed from the USGS API
+              through a medallion lakehouse to a Power BI map, and three years of sales taken
+              from a raw CSV to a star-schema warehouse, checked before its report.
+            </p>
+            <ul class="metrics">
+              <li><b>2</b><span>pipelines</span></li>
+              <li><b>32,718</b><span>sales lines</span></li>
+              <li><b>Daily</b><span>scheduled run</span></li>
+            </ul>
+            <ul class="tags"><li>Microsoft Fabric</li><li>PySpark</li><li>Data Factory</li><li>T-SQL</li><li>Power BI</li></ul>
+            <div class="showcase-cta">
+              <a class="btn primary" href="fabric.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
+
       </section>
 
       <!-- SKILLS -->
@@ -280,7 +364,7 @@
             <h3>Data Analysis &amp; BI</h3>
             <ul class="chips">
               <li>SQL</li><li>Power BI &amp; DAX</li><li>Excel (Pivot Tables)</li>
-              <li>Python: Pandas, NumPy, PySpark</li><li>R</li>
+              <li>Python: Pandas, NumPy, PySpark</li><li>Microsoft Fabric</li><li>R</li>
               <li>Statistical modelling</li><li>Data cleansing</li><li>Data ingestion</li>
             </ul>
             <p class="proof">Automated 85% of manual financial data processing at UBS with Python and R.</p>
@@ -312,7 +396,7 @@
               <li>Oracle DB</li><li>SQL database design</li><li>MongoDB (NoSQL)</li>
               <li>Data modelling (3NF)</li><li>Oracle Data Modeler</li><li>Data governance</li>
             </ul>
-            <p class="proof">Cut query latency 40% on Oracle Cloud for supply-chain BI at Blue Yonder.</p>
+            <p class="proof">Queried and managed Oracle Cloud databases with SQL and Toad at Blue Yonder.</p>
           </article>
 
           <article class="skill-card" style="--hue: var(--hue-4)">

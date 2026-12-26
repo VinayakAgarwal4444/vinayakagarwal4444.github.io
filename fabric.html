@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Case study: two Microsoft Fabric pipelines, a daily earthquake lakehouse and a sales star-schema warehouse, each taken from source data to a Power BI report."
+    />
+    <title>Microsoft Fabric Pipelines &middot; Vinayak Agarwal</title>
+    <link rel="stylesheet" href="style.css?v=20261211" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {
+        // Storage is blocked: fall back to the system theme.
+      }
+    </script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html#projects">&larr; All projects</a>
+      <nav class="case-nav" aria-label="Case study">
+        <a href="#glance">Overview</a>
+        <a href="#earthquake">Earthquakes</a>
+        <a href="#warehouse">Warehouse</a>
+        <a href="#next">Next</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span aria-hidden="true">&#x25D0;</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero case-hero">
+        <p class="eyebrow">Case study &middot; Data engineering &middot; Microsoft Fabric</p>
+        <h1>Microsoft Fabric Pipelines</h1>
+        <p class="lead">
+          Two builds to learn Microsoft Fabric end to end: lakehouses, PySpark notebooks,
+          pipelines, a SQL warehouse and Power BI on top. One loads the world's earthquakes
+          every day; the other takes three years of sales from a raw CSV to a star schema,
+          with my own checks added along the way.
+        </p>
+        <ul class="tags">
+          <li>Microsoft Fabric</li>
+          <li>Lakehouse</li>
+          <li>PySpark</li>
+          <li>Delta</li>
+          <li>Data Factory</li>
+          <li>Dataflow Gen2</li>
+          <li>Fabric Warehouse</li>
+          <li>T-SQL</li>
+          <li>Power BI</li>
+          <li>DAX</li>
+        </ul>
+        <dl class="meta">
+          <div><dt>Builds</dt><dd>2 pipelines &middot; source to report</dd></div>
+          <div><dt>Earthquakes</dt><dd>USGS API &middot; medallion lakehouse</dd></div>
+          <div><dt>Sales</dt><dd>32,718 lines &middot; star schema</dd></div>
+          <div><dt>Runs</dt><dd>Daily schedule &middot; one-click pipeline</dd></div>
+        </dl>
+        <figure class="shot hero-shot">
+          <button type="button" class="zoom" data-src="img/fabric/thumb-earthquake.svg">
+            <img
+              src="img/fabric/thumb-earthquake.svg"
+              alt="Illustration of the earthquake pipeline: USGS API to bronze, silver and gold lakehouse layers, then a Power BI world map, run daily by a Data Factory pipeline."
+              width="1125"
+              height="633"
+            />
+          </button>
+          <figcaption>The earthquake pipeline, stage by stage.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 01 AT A GLANCE -->
+      <section id="glance" class="section">
+        <p class="kicker">01 &middot; At a glance</p>
+        <h2>The short version</h2>
+        <div class="trio">
+          <div>
+            <h3>Earthquake Data Pipeline</h3>
+            <p>
+              Worldwide earthquakes from the USGS API, refined through bronze, silver and
+              gold lakehouse layers and shown on a Power BI map that picks up each day's
+              new events.
+            </p>
+          </div>
+          <div>
+            <h3>Sales Analytics Warehouse</h3>
+            <p>
+              Three years of sales lines taken from a raw CSV to a star schema in a Fabric
+              warehouse, with a Power BI report on top, all run by one pipeline.
+            </p>
+          </div>
+          <div>
+            <h3>What I added</h3>
+            <p>
+              Earthquake load windows that never overlap. In the warehouse, a customer key
+              that doesn't merge different people, a rerun that adds nothing, and data
+              checks before the report.
+            </p>
+          </div>
+        </div>
+
+        <ul class="stats">
+          <li><strong>2</strong><span>End-to-end pipelines</span></li>
+          <li><strong>3</strong><span>PySpark notebooks</span></li>
+          <li><strong>3</strong><span>Lakehouse layers</span></li>
+          <li><strong>32,718</strong><span>Sales lines loaded</span></li>
+          <li><strong>5</strong><span>Warehouse pipeline steps</span></li>
+          <li><strong>4</strong><span>Warehouse tables</span></li>
+        </ul>
+      </section>
+
+      <!-- 02 EARTHQUAKES -->
+      <section id="earthquake" class="section projects">
+        <p class="kicker">02 &middot; Lakehouse</p>
+        <h2>Earthquake Data Pipeline</h2>
+        <article class="build-card">
+          <div class="badges">
+            <span class="badge">Data engineering</span>
+            <span class="badge">Runs daily</span>
+          </div>
+          <p>
+            Worldwide earthquakes from the USGS API, refined through a medallion
+            lakehouse and shown on a Power BI map that picks up each day's new events.
+          </p>
+          <ol class="flow" aria-label="Pipeline stages, in order">
+            <li><b>USGS API</b><span>GeoJSON</span></li>
+            <li><b>Bronze</b><span>raw JSON</span></li>
+            <li><b>Silver</b><span>flat Delta table</span></li>
+            <li class="key"><b>Gold</b><span>country, class</span></li>
+            <li><b>Power BI</b><span>world map</span></li>
+          </ol>
+          <ul class="build-points">
+            <li><b>Three PySpark notebooks:</b> save the raw events, then flatten the nested JSON, split coordinates and convert Unix milliseconds to timestamps, then add approximate country codes and Low, Moderate or High significance.</li>
+            <li><b>A Data Factory pipeline</b> runs the three in order every day, passing yesterday's UTC date window into each notebook's parameters, and stops if a step fails.</li>
+            <li><b>Windows that don't overlap:</b> each load keeps events from the start date up to, but not including, the end date, so back-to-back days never share a record.</li>
+          </ul>
+          <ul class="metrics">
+            <li><b>3</b><span>notebooks</span></li>
+            <li><b>3</b><span>lakehouse layers</span></li>
+            <li><b>Daily</b><span>scheduled run</span></li>
+          </ul>
+          <ul class="tags"><li>Fabric Lakehouse</li><li>PySpark</li><li>Delta</li><li>Data Factory</li><li>Power BI</li></ul>
+        </article>
+      </section>
+
+      <!-- 03 WAREHOUSE -->
+      <section id="warehouse" class="section projects">
+        <p class="kicker">03 &middot; Warehouse</p>
+        <h2>Sales Analytics Warehouse</h2>
+        <article class="build-card">
+          <div class="badges">
+            <span class="badge">Data warehousing</span>
+            <span class="badge">Star schema</span>
+          </div>
+          <p>
+            Three years of sales lines taken from a raw CSV to a star schema in a Fabric
+            warehouse, with a Power BI report on top, all run by one pipeline.
+          </p>
+          <ol class="flow" aria-label="Pipeline stages, in order">
+            <li><b>Copy</b><span>CSV to lakehouse</span></li>
+            <li><b>Notebook</b><span>types, year, month</span></li>
+            <li><b>Dataflow</b><span>first, last name</span></li>
+            <li class="key"><b>Warehouse</b><span>facts, dimensions</span></li>
+            <li><b>Power BI</b><span>sales report</span></li>
+          </ol>
+          <ul class="build-points">
+            <li><b>One pipeline, five steps:</b> clear the last working copy, copy the CSV, type it in PySpark, split customer names in Dataflow Gen2, then load the warehouse with a stored procedure.</li>
+            <li><b>A safer load procedure.</b> The supplied one keyed customers on their name, but 39 names belong to more than one email address. Customers are keyed on email instead, and an order-and-line check means a rerun adds nothing.</li>
+            <li><b>Checks before the report:</b> row counts by year, duplicate order lines, fact rows with no matching customer or product, and a rerun that must leave the counts unchanged.</li>
+            <li><b>The report:</b> a Direct Lake semantic model with DAX measures, a date dimension for the year, quarter and month hierarchy, and top-five products.</li>
+          </ul>
+          <ul class="metrics">
+            <li><b>32,718</b><span>sales lines</span></li>
+            <li><b>5</b><span>pipeline steps</span></li>
+            <li><b>4</b><span>warehouse tables</span></li>
+          </ul>
+          <ul class="tags"><li>Fabric Warehouse</li><li>T-SQL</li><li>Dataflow Gen2</li><li>PySpark</li><li>DAX</li></ul>
+        </article>
+        <figure class="shot hero-shot">
+          <button type="button" class="zoom" data-src="img/fabric/thumb-warehouse.svg">
+            <img
+              src="img/fabric/thumb-warehouse.svg"
+              alt="Illustration of the sales warehouse pipeline: five steps from a raw CSV to a star schema in a Fabric warehouse."
+              width="1125"
+              height="633"
+              loading="lazy"
+            />
+          </button>
+          <figcaption>The five steps the warehouse pipeline runs, in order.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 04 NEXT -->
+      <section id="next" class="section">
+        <p class="kicker">04 &middot; Next</p>
+        <h2>What production would need</h2>
+        <ol class="recs">
+          <li><b>Merge earthquake loads on the event ID.</b> A rerun of the same day currently appends duplicates, and USGS revises events after publishing them, so each load should update existing events rather than add new rows.</li>
+          <li><b>Keep the warehouse checks running.</b> The row-count, duplicate and orphan-row checks were run before the report; scheduling them after every load would catch a bad file before anyone reads the numbers.</li>
+        </ol>
+        <div class="actions">
+          <a class="btn" href="index.html#projects">Back to all projects</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> Vinayak Agarwal</p>
+    </footer>
+
+    <dialog id="lightbox" aria-label="Illustration, full size">
+      <button type="button" class="close" aria-label="Close">&times;</button>
+      <img alt="" />
+    </dialog>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      var root = document.documentElement;
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var dark =
+          root.dataset.theme === 'dark' ||
+          (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = dark ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // Storage is blocked: the choice just won't be remembered.
+        }
+      });
+
+      // Illustration lightbox.
+      var box = document.getElementById('lightbox');
+      document.querySelectorAll('.zoom').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var img = box.querySelector('img');
+          img.src = b.dataset.src;
+          img.alt = b.querySelector('img').alt;
+          box.showModal();
+        });
+      });
+      box.addEventListener('click', function (e) {
+        if (e.target === box || e.target.classList.contains('close')) box.close();
+      });
+    </script>
+  </body>
+</html>
