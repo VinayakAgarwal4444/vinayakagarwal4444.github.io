@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Case study: a tested data pipeline for 52 million NYC taxi trips, built with Docker, DuckDB and dbt and shipped with GitHub Actions."
+    />
+    <title>Taxi Data Pipeline &middot; Vinayak Agarwal</title>
+    <link rel="stylesheet" href="style.css?v=20261211" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {
+        // Storage is blocked: fall back to the system theme.
+      }
+    </script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html#projects">&larr; All projects</a>
+      <nav class="case-nav" aria-label="Case study">
+        <a href="#glance">Overview</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#cicd">CI/CD</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#next">Next</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span aria-hidden="true">&#x25D0;</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero case-hero">
+        <p class="eyebrow">Case study &middot; Data engineering &middot; CI/CD</p>
+        <h1>Taxi Data Pipeline</h1>
+        <p class="lead">
+          A pipeline that loads New York's yellow taxi trips, cleans them and tests every
+          change before it can be merged. I built it to learn Docker, dbt and CI/CD hands-on,
+          and the most useful lessons came from the things that broke.
+        </p>
+        <ul class="tags">
+          <li>Docker</li>
+          <li>Docker Compose</li>
+          <li>Python</li>
+          <li>DuckDB</li>
+          <li>dbt</li>
+          <li>SQL</li>
+          <li>GitHub Actions</li>
+          <li>GHCR</li>
+          <li>Trivy</li>
+          <li>Ruff</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/VinayakAgarwal4444/taxi-pipeline-cicd" target="_blank" rel="noopener">View the code <span aria-hidden="true">&#8599;</span></a>
+        </div>
+        <dl class="meta">
+          <div><dt>Data</dt><dd>NYC taxi trips &middot; 13 months</dd></div>
+          <div><dt>Loaded</dt><dd>52,390,973 trips</dd></div>
+          <div><dt>Checks</dt><dd>Required on every pull request</dd></div>
+          <div><dt>Delivery</dt><dd>Public Docker image</dd></div>
+        </dl>
+        <figure class="shot hero-shot">
+          <button type="button" class="zoom" data-src="img/taxi-pipeline/thumb-pipeline.svg">
+            <img
+              src="img/taxi-pipeline/thumb-pipeline.svg"
+              alt="Illustration of the taxi pipeline: monthly Parquet files are loaded into DuckDB, then dbt builds a clean table and tests it, all inside one Docker image."
+              width="1125"
+              height="633"
+            />
+          </button>
+          <figcaption>The pipeline, stage by stage.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 01 AT A GLANCE -->
+      <section id="glance" class="section">
+        <p class="kicker">01 &middot; At a glance</p>
+        <h2>The short version</h2>
+        <div class="trio">
+          <div>
+            <h3>The pipeline</h3>
+            <p>
+              Python downloads each month's file and loads it into DuckDB. dbt then builds a
+              clean table and tests it.
+            </p>
+          </div>
+          <div>
+            <h3>The automation</h3>
+            <p>
+              GitHub Actions runs the whole pipeline on a small sample for every pull request,
+              and publishes the Docker image after each merge.
+            </p>
+          </div>
+          <div>
+            <h3>What I learned</h3>
+            <p>
+              Passing tests only prove the rules I wrote. A full year of data showed that one
+              of those rules was wrong.
+            </p>
+          </div>
+        </div>
+
+        <ul class="stats">
+          <li><strong>52.4M</strong><span>Trips loaded</span></li>
+          <li><strong>51.3M</strong><span>Trips after cleaning</span></li>
+          <li><strong>2.01%</strong><span>Trips removed</span></li>
+          <li><strong>28s &rarr; 2s</strong><span>To rerun 12 months</span></li>
+          <li><strong>5</strong><span>Data tests</span></li>
+        </ul>
+      </section>
+
+      <!-- 02 PIPELINE -->
+      <section id="pipeline" class="section projects">
+        <p class="kicker">02 &middot; Pipeline</p>
+        <h2>From raw files to a clean table</h2>
+        <article class="build-card">
+          <div class="badges">
+            <span class="badge">Data engineering</span>
+            <span class="badge">Safe to rerun</span>
+          </div>
+          <p>
+            The city publishes one file of taxi trips a month. Loading a file once is easy; the
+            work was in making reruns, failures and changing files safe.
+          </p>
+          <ol class="flow" aria-label="Pipeline stages, in order">
+            <li><b>TLC files</b><span>monthly Parquet</span></li>
+            <li><b>Ingest</b><span>Python</span></li>
+            <li><b>Raw</b><span>DuckDB table</span></li>
+            <li class="key"><b>Clean</b><span>dbt models</span></li>
+            <li><b>Test</b><span>5 data tests</span></li>
+          </ol>
+          <ul class="build-points">
+            <li><b>Reruns never duplicate trips.</b> Each month is replaced as a single step, so a failed load is undone and the other months are left alone.</li>
+            <li><b>Only new months are loaded.</b> Skipping loaded months cut a 12-month rerun from 28 seconds to 2. A force option reloads a month if the city corrects its file.</li>
+            <li><b>Changing files don't break it.</b> The December 2024 file had one column fewer than the 2025 files, which stopped the load. Matching columns by name instead of position fixed it.</li>
+            <li><b>Cleaning rules sit in one place.</b> A trip needs a positive total, a drop-off that isn't before its pick-up, and a pick-up in the right month.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>DuckDB</li><li>dbt</li><li>SQL</li><li>Docker Compose</li></ul>
+        </article>
+      </section>
+
+      <!-- 03 CI/CD -->
+      <section id="cicd" class="section projects">
+        <p class="kicker">03 &middot; CI/CD</p>
+        <h2>Testing every change</h2>
+        <article class="build-card">
+          <div class="badges">
+            <span class="badge">GitHub Actions</span>
+            <span class="badge">Docker</span>
+          </div>
+          <p>
+            Each pull request builds the image on a clean machine and runs the real pipeline on
+            a 50,000-row sample. Nothing is published unless every check passes.
+          </p>
+          <ol class="flow" aria-label="CI/CD stages, in order">
+            <li><b>Lint</b><span>Ruff</span></li>
+            <li><b>Build, scan</b><span>Docker, Trivy</span></li>
+            <li><b>Load twice</b><span>sample data</span></li>
+            <li class="key"><b>Test</b><span>dbt</span></li>
+            <li><b>Publish</b><span>after merge</span></li>
+          </ol>
+          <ul class="build-points">
+            <li><b>The sample is loaded twice</b> because a bug once appeared only on the second run, which CI wasn't testing.</li>
+            <li><b>The image is scanned</b> for serious vulnerabilities that already have a fix.</li>
+            <li><b>Every published image is tagged with its commit,</b> so any version can be traced or rolled back.</li>
+          </ul>
+          <ul class="tags"><li>GitHub Actions</li><li>Docker</li><li>GHCR</li><li>Trivy</li><li>Ruff</li></ul>
+        </article>
+        <figure class="shot hero-shot">
+          <button type="button" class="zoom" data-src="img/taxi-pipeline/thumb-cicd.svg">
+            <img
+              src="img/taxi-pipeline/thumb-cicd.svg"
+              alt="Illustration of the checks on every pull request: lint, build and scan, load a sample twice and test the data, then publish after the merge."
+              width="1125"
+              height="633"
+              loading="lazy"
+            />
+          </button>
+          <figcaption>What happens between opening a pull request and publishing the image.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 04 LESSONS -->
+      <section id="lessons" class="section">
+        <p class="kicker">04 &middot; Lessons</p>
+        <h2>What went wrong, and what I changed</h2>
+        <ol class="recs">
+          <li><b>My cleaning rule was deleting a whole vendor.</b> With three months loaded, 1.85% of trips were removed. With a full year it was 3.05%. One vendor records the same pick-up and drop-off time for all 536,131 of its trips, and my rule treated them as broken. I kept the trips, left their duration empty, and added a test that fails if cleaning ever removes a vendor completely.</li>
+          <li><b>A failing check didn't block anything.</b> I opened a pull request with a deliberate bug, and the tests caught 857 bad trips in the sample. GitHub would still have let me merge it, because I hadn't made the check required. Now it is. <a href="https://github.com/VinayakAgarwal4444/taxi-pipeline-cicd/pull/1" target="_blank" rel="noopener">See the pull request</a>.</li>
+          <li><b>Negative fares weren't simple errors.</b> Most trips with a negative total are an exact reversal of another trip, so they look like cancelled or refunded charges.</li>
+        </ol>
+      </section>
+
+      <!-- 05 NEXT -->
+      <section id="next" class="section">
+        <p class="kicker">05 &middot; Next</p>
+        <h2>What I'd improve</h2>
+        <ol class="recs">
+          <li><b>Remove both halves of a reversed trip.</b> Only the negative row is removed today, so about 779,000 original charges still count. That overstates the total amount by about $23.6 million, or 1.6%.</li>
+          <li><b>Load new months on a schedule.</b> The pipeline is started by hand today. A monthly run could pick up each new file when it's published.</li>
+        </ol>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/VinayakAgarwal4444/taxi-pipeline-cicd" target="_blank" rel="noopener">View the code <span aria-hidden="true">&#8599;</span></a>
+          <a class="btn" href="index.html#projects">Back to all projects</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> Vinayak Agarwal</p>
+    </footer>
+
+    <dialog id="lightbox" aria-label="Illustration, full size">
+      <button type="button" class="close" aria-label="Close">&times;</button>
+      <img alt="" />
+    </dialog>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      var root = document.documentElement;
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var dark =
+          root.dataset.theme === 'dark' ||
+          (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = dark ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // Storage is blocked: the choice just won't be remembered.
+        }
+      });
+
+      // Illustration lightbox.
+      var box = document.getElementById('lightbox');
+      document.querySelectorAll('.zoom').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var img = box.querySelector('img');
+          img.src = b.dataset.src;
+          img.alt = b.querySelector('img').alt;
+          box.showModal();
+        });
+      });
+      box.addEventListener('click', function (e) {
+        if (e.target === box || e.target.classList.contains('close')) box.close();
+      });
+    </script>
+  </body>
+</html>

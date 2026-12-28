@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 633" width="1125" height="633" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Illustration of the CI/CD checks: lint, build and scan the image, load a sample twice, run the data tests, then publish after a merge</title>
+  <rect width="1125" height="633" fill="#1c1917"/>
+  <text x="70" y="112" font-size="54" font-weight="700" fill="#fafaf9">Every pull request</text>
+  <text x="70" y="164" font-size="30" fill="#a8a29e">four checks, then publish after the merge</text>
+
+  <g font-size="36" fill="#fafaf9">
+    <circle cx="96" cy="240" r="24" fill="#4f46e5"/><text x="96" y="252" font-size="24" text-anchor="middle" font-weight="700">1</text>
+    <text x="146" y="253">Lint the Python code</text>
+
+    <circle cx="96" cy="318" r="24" fill="#4f46e5"/><text x="96" y="330" font-size="24" text-anchor="middle" font-weight="700">2</text>
+    <text x="146" y="331">Build and scan the image</text>
+
+    <circle cx="96" cy="396" r="24" fill="#4f46e5"/><text x="96" y="408" font-size="24" text-anchor="middle" font-weight="700">3</text>
+    <text x="146" y="409">Load a 50,000-row sample twice</text>
+
+    <circle cx="96" cy="474" r="24" fill="#4f46e5"/><text x="96" y="486" font-size="24" text-anchor="middle" font-weight="700">4</text>
+    <text x="146" y="487">Build the models and test the data</text>
+
+    <circle cx="96" cy="552" r="24" fill="#059669"/><text x="96" y="564" font-size="24" text-anchor="middle" font-weight="700">5</text>
+    <text x="146" y="565">Merge, then publish to GHCR</text>
+  </g>
+</svg>

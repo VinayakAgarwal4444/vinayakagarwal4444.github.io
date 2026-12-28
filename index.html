@@ -160,7 +160,7 @@
       <section id="projects" class="section projects">
         <p class="kicker">Selected work</p>
         <h2>Projects</h2>
-        <p class="lead">Five builds I'm proud of, from live apps and AI agents to data pipelines and business dashboards.</p>
+        <p class="lead">Six builds I'm proud of, from live apps and AI agents to data pipelines and business dashboards.</p>
 
         <article class="showcase" data-spotlight>
           <a class="frame" href="connect-able.html" aria-label="Connect-Able case study" data-tilt>
@@ -329,6 +329,40 @@
             <ul class="tags"><li>Microsoft Fabric</li><li>PySpark</li><li>Data Factory</li><li>T-SQL</li><li>Power BI</li></ul>
             <div class="showcase-cta">
               <a class="btn primary" href="fabric.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase reverse" data-spotlight>
+          <a class="frame" href="taxi-pipeline.html" aria-label="Taxi Data Pipeline case study" data-tilt>
+            <span class="frame-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">GitHub Actions &middot; Taxi Data Pipeline</span>
+            </span>
+            <img class="shot-main" src="img/taxi-pipeline/thumb-pipeline.svg" alt="Illustration of the taxi pipeline: monthly files loaded into DuckDB, then cleaned and tested with dbt inside one Docker image" width="1125" height="633" loading="lazy" />
+            <img class="shot-float" src="img/taxi-pipeline/thumb-cicd.svg" alt="" width="1125" height="633" loading="lazy" />
+          </a>
+          <div class="showcase-body">
+            <div class="badges">
+              <span class="badge">Data engineering</span>
+              <span class="badge">CI/CD</span>
+            </div>
+            <p class="index" aria-hidden="true">06</p>
+            <h3>Taxi Data Pipeline</h3>
+            <p class="summary">
+              A Docker pipeline that loads, cleans and tests 52 million New York taxi trips.
+              Every pull request runs it on a sample, and each merge publishes a new image.
+              Scaling to a full year exposed a cleaning rule that was deleting a whole vendor.
+            </p>
+            <ul class="metrics">
+              <li><b>52.4M</b><span>trips loaded</span></li>
+              <li><b>28s &rarr; 2s</b><span>12-month rerun</span></li>
+              <li><b>5</b><span>data tests</span></li>
+            </ul>
+            <ul class="tags"><li>Docker</li><li>dbt</li><li>DuckDB</li><li>Python</li><li>GitHub Actions</li></ul>
+            <div class="showcase-cta">
+              <a class="btn primary" href="taxi-pipeline.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn ghost" href="https://github.com/VinayakAgarwal4444/taxi-pipeline-cicd" target="_blank" rel="noopener">View the code <span aria-hidden="true">&#8599;</span></a>
             </div>
           </div>
         </article>
